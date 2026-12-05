@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified institute administrator stored after access-code verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "fullName": { "type": "string", "description": "Administrator display name." },
+        "email": { "type": "string", "description": "Google account email." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "accessCodeHash": { "type": "string", "description": "SHA-256 hash of verified access code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "fullName", "email", "accessCodeHash", "createdAt", "updatedAt"]
+    },
+    "TeacherUser": {
+      "title": "TeacherUser",
+      "description": "Verified teacher profile and assigned classes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID or pending invite marker." },
+        "fullName": { "type": "string", "description": "Teacher full name." },
+        "email": { "type": "string", "description": "Teacher Google email." },
+        "subject": { "type": "string", "description": "Optional primary subject." },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"], "description": "Gender for default avatar." },
+        "photoUrl": { "type": "string", "description": "Optional Firebase Storage photo URL." },
+        "assignedClassIds": { "type": "array", "description": "Bounded list of assigned class document IDs." },
+        "accessCodeHash": { "type": "string", "description": "SHA-256 hash of verified access code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "fullName", "email", "gender", "assignedClassIds", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "One-time registered student profile scoped to a class and section.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "fullName": { "type": "string", "description": "Student full name." },
+        "rollNumber": { "type": "string", "description": "Student roll number within class." },
+        "classId": { "type": "string", "description": "Class document ID." },
+        "className": { "type": "string", "description": "Human-readable class name (e.g. Class 9)." },
+        "classLevel": { "type": "integer", "description": "Numeric class level 1..12." },
+        "section": { "type": "string", "description": "Section identifier (e.g. A, B)." },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"], "description": "Gender for automatic avatar." },
+        "photoUrl": { "type": "string", "description": "Optional Firebase Storage profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "fullName", "rollNumber", "classId", "className", "classLevel", "section", "gender", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Class definition (Junior Classes 1-8 manual, Senior Classes 9-12 OTP).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Class name such as Class 1 or Class 10." },
+        "level": { "type": "integer", "description": "Grade level 1 to 12." },
+        "section": { "type": "string", "description": "Section label such as A or B." },
+        "tier": { "type": "string", "enum": ["JUNIOR", "SENIOR"], "description": "JUNIOR (1-8) or SENIOR (9-12)." },
+        "attendanceMode": { "type": "string", "enum": ["MANUAL", "OTP"], "description": "MANUAL for 1-8, OTP for 9-12." },
+        "assignedTeacherIds": { "type": "array", "description": "Bounded list of teacher UIDs assigned to this class." },
+        "createdBy": { "type": "string", "description": "Creator UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["name", "level", "section", "tier", "attendanceMode", "assignedTeacherIds", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Daily attendance session for a class, holding daily 4-digit OTP for Senior classes.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "description": "Target class document ID." },
+        "className": { "type": "string", "description": "Class display name." },
+        "dateKey": { "type": "string", "description": "Session date in YYYY-MM-DD." },
+        "attendanceMode": { "type": "string", "enum": ["MANUAL", "OTP"], "description": "Session mode." },
+        "otpCode": { "type": "string", "description": "4-digit daily OTP for Senior classes, or empty for Manual." },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"], "description": "Session lifecycle status." },
+        "teacherId": { "type": "string", "description": "Teacher or Admin UID managing the session." },
+        "teacherName": { "type": "string", "description": "Teacher display name." },
+        "expiresAtEpochMs": { "type": "integer", "description": "Expiration timestamp in epoch ms (end of day)." },
+        "autoAbsentProcessed": { "type": "boolean", "description": "Whether absent auto-marking ran on close." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["classId", "className", "dateKey", "attendanceMode", "otpCode", "status", "teacherId", "teacherName", "expiresAtEpochMs", "autoAbsentProcessed", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Individual student daily attendance record.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "description": "Student document ID / UID." },
+        "studentName": { "type": "string", "description": "Student full name." },
+        "rollNumber": { "type": "string", "description": "Student roll number." },
+        "classId": { "type": "string", "description": "Class document ID." },
+        "className": { "type": "string", "description": "Class display name." },
+        "dateKey": { "type": "string", "description": "Attendance date YYYY-MM-DD." },
+        "monthKey": { "type": "string", "description": "Month key YYYY-MM." },
+        "yearKey": { "type": "string", "description": "Year key YYYY." },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT"], "description": "Attendance status." },
+        "method": { "type": "string", "enum": ["MANUAL", "OTP", "AUTO_ABSENT", "OVERRIDE"], "description": "How attendance was recorded." },
+        "sessionId": { "type": "string", "description": "Session document ID." },
+        "markedByUid": { "type": "string", "description": "UID of teacher, admin, or student." },
+        "markedByName": { "type": "string", "description": "Display name of marker." },
+        "notes": { "type": "string", "description": "Optional override or remark note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["studentId", "studentName", "rollNumber", "classId", "className", "dateKey", "monthKey", "yearKey", "status", "method", "sessionId", "markedByUid", "markedByName", "createdAt", "updatedAt"]
+    },
+    "AttendanceReport": {
+      "title": "AttendanceReport",
+      "description": "Generated attendance summary report snapshot.",
+      "type": "object",
+      "properties": {
+        "reportType": { "type": "string", "enum": ["DAILY", "WEEKLY", "MONTHLY", "YEARLY", "CLASS"], "description": "Report period category." },
+        "periodKey": { "type": "string", "description": "Period identifier (e.g. 2026-12-03, 2026-12, 2026)." },
+        "classId": { "type": "string", "description": "Class ID or ALL." },
+        "className": { "type": "string", "description": "Class name or All Classes." },
+        "totalStudents": { "type": "integer", "description": "Total students covered." },
+        "presentCount": { "type": "integer", "description": "Present marks count." },
+        "absentCount": { "type": "integer", "description": "Absent marks count." },
+        "attendancePercentage": { "type": "number", "description": "Percentage 0.0..100.0." },
+        "generatedByUid": { "type": "string", "description": "UID of teacher or admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["reportType", "periodKey", "classId", "className", "totalStudents", "presentCount", "absentCount", "attendancePercentage", "generatedByUid", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user UI preferences including theme mode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "themeMode": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"], "description": "Saved theme mode preference." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "themeMode", "createdAt", "updatedAt"]
+    },
+    "SystemInstallState": {
+      "title": "SystemInstallState",
+      "description": "Tracks whether initial first-admin installation has been completed.",
+      "type": "object",
+      "properties": {
+        "firstAdminSetupComplete": { "type": "boolean", "description": "True once at least one admin has initialized the institute." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["firstAdminSetupComplete", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified institute administrators."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherUser" },
+      "description": "Verified teachers and class assignments."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "One-time registered student profiles."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Junior (1-8) and Senior (9-12) class definitions."
+    },
+    "/attendance_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Daily attendance sessions and Senior class OTPs."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Per-student daily attendance records."
+    },
+    "/attendance_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AttendanceReport" },
+      "description": "Generated attendance reports."
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Per-user theme and app settings."
+    },
+    "/system_state/{docId}": {
+      "schema": { "$ref": "#/entities/SystemInstallState" },
+      "description": "First-install / Factory Reset onboarding flag."
+    }
+  }
+}

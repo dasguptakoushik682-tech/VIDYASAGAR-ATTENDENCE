@@ -1,0 +1,19 @@
+{
+  "name": "VIDYASAGAR ATTENDANCE APP",
+  "short_name": "Vidyasagar",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F6F7FA",
+  "theme_color": "#102A43",
+  "description": "VIDYASAGAR ATTENDANCE APP — Role-based daily roll call, Senior OTP attendance, analytics, and report exports.",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

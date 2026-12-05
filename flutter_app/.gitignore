@@ -1,0 +1,28 @@
+# Flutter / Dart build & tool artifacts
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-sdk/
+
+# Android & iOS local generated outputs
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Pods/
+ios/.symlinks/
+
+# Keep web/, assets/, scripts/, vercel.json tracked
+!web/
+!scripts/
+!vercel.json

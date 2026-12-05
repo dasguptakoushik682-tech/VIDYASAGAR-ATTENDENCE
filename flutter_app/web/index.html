@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="VIDYASAGAR ATTENDANCE APP — Role-based daily roll call, Senior OTP attendance, analytics, and report exports.">
+  <meta name="theme-color" content="#102A43">
+
+  <!-- Google Sign-In Web OAuth Client ID (matches google-services.json client_type: 3) -->
+  <meta name="google-signin-client_id" content="992149417896-jj4hiop1ltbbbudtr4on63sv12nt0anh.apps.googleusercontent.com">
+
+  <!-- iOS Web App metadata -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vidyasagar">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+
+  <title>VIDYASAGAR ATTENDANCE APP</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F6F7FA;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #0B1420;
+        color: #F1F5F9;
+      }
+    }
+    #loading-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9999;
+      transition: opacity 0.25s ease-out;
+    }
+    .splash-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #102A43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 42, 67, 0.25);
+    }
+    .splash-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(16, 42, 67, 0.18);
+      border-top-color: #B45309;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @media (prefers-color-scheme: dark) {
+      .splash-spinner {
+        border-color: rgba(124, 196, 250, 0.2);
+        border-top-color: #FBBF24;
+      }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-splash" aria-label="Loading VIDYASAGAR ATTENDANCE APP">
+    <div class="splash-badge">
+      <svg width="38" height="38" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FBBF24" d="M54,18L22,33v23c0,18.2 13.8,35.2 32,39c18.2,-3.8 32,-20.8 32,-39V33L54,18z"/>
+        <path fill="#102A43" d="M49,68l-11,-11 4.2,-4.2L49,59.6l18.8,-18.8L72,45 49,68z"/>
+      </svg>
+    </div>
+    <div style="font-weight:700; letter-spacing:0.4px; font-size:15px;">VIDYASAGAR INSTITUTE ATTENDANCE</div>
+    <div class="splash-spinner"></div>
+  </div>
+
+  <script>
+    (function () {
+      function hideSplash() {
+        var splash = document.getElementById('loading-splash');
+        if (splash && splash.style.opacity !== '0') {
+          splash.style.opacity = '0';
+          setTimeout(function () {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 260);
+        }
+      }
+      window.addEventListener('flutter-first-frame', hideSplash);
+      var observer = new MutationObserver(function () {
+        if (document.querySelector('flutter-view, flt-glass-pane')) {
+          setTimeout(hideSplash, 150);
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

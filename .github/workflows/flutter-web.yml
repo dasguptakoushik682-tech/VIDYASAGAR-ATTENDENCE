@@ -1,0 +1,60 @@
+name: Flutter Web CI & Build
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'flutter_app/**'
+      - '.github/workflows/flutter-web.yml'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'flutter_app/**'
+
+jobs:
+  build_web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter_app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter SDK (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze codebase
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run unit and widget tests
+        run: flutter test
+
+      - name: Build production Web bundle
+        env:
+          WEB_FIREBASE_APP_ID: ${{ secrets.WEB_FIREBASE_APP_ID }}
+          WEB_FIREBASE_API_KEY: ${{ secrets.WEB_FIREBASE_API_KEY }}
+        run: flutter build web --release
+
+      - name: Verify build/web artifacts
+        run: |
+          test -f build/web/index.html
+          test -f build/web/main.dart.js
+          test -f build/web/flutter_bootstrap.js
+          test -f build/web/manifest.json
+          test -d build/web/assets
+          ls -la build/web
+
+      - name: Upload build/web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web-build
+          path: flutter_app/build/web
+          retention-days: 7

@@ -1,0 +1,6 @@
+{
+  "name": "Vidyasagar Attendance",
+  "description": "Smart attendance management platform for Vidyasagar Institute with OTP & manual attendance, role-based dashboards, analytics, and reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

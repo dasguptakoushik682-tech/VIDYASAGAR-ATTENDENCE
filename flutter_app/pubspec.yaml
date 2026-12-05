@@ -1,0 +1,65 @@
+name: vidyasagar_attendance
+description: VIDYASAGAR ATTENDANCE APP — Cross-platform Flutter migration for Android, iPhone, and iPad reusing the shared Firebase backend.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Firebase (Exact same project: gen-lang-client-0599956093 & named Firestore DB)
+  firebase_core: ^3.10.1
+  firebase_auth: ^5.4.1
+  cloud_firestore: ^5.6.2
+  firebase_storage: ^12.4.1
+  google_sign_in: ^6.2.2
+
+  # Local Persistence & Device Utilities
+  shared_preferences: ^2.3.5
+  crypto: ^3.0.6
+  intl: ^0.19.0
+  path_provider: ^2.1.5
+  share_plus: ^10.1.4
+  file_saver: ^0.2.14
+
+  # Media / Profile Photo (JPG, JPEG, PNG, WEBP, HEIC, HEIF)
+  image_picker: ^1.1.2
+  image: ^4.5.2
+
+  # Calendar & Exports (PDF + Excel .xlsx)
+  table_calendar: ^3.1.3
+  pdf: ^3.11.1
+  excel: ^4.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/img_avatar_female.jpg
+    - assets/images/img_avatar_male.jpg
+    - assets/images/img_institute_hero.jpg
+    - assets/images/img_launcher_emblem.jpg
+
+  fonts:
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/space_grotesk.ttf
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/plus_jakarta_sans.ttf
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/jetbrains_mono.ttf
